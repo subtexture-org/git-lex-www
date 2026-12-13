@@ -1,0 +1,367 @@
+---
+layout: subtexture
+permalink: /subtexture/
+---
+
+<header class="st-masthead">
+    <h1>subtexture</h1>
+    <p class="st-tagline">infrastructure for souls</p>
+
+    <p class="st-lede">Most AI tooling treats a conversation as a job: input in, output out,
+    nothing kept. <strong>Subtexture is built for the other case</strong> — an agent you work
+    with for months, who remembers, and whose memory belongs to the two of you.</p>
+
+    <p class="st-lede">It is eight small programs rather than one large one. Each does a
+    single job, each is designed to run on its own, and <strong>none of them is
+    mandatory.</strong></p>
+
+    <p class="st-define"><b>a soul</b>
+    A persistent agent whose identity, memory, media and conversations all live in one git
+    repository, stored as a knowledge graph. The repository <em>is</em> the agent — clone it
+    and you have moved them; read the history and you can see how they changed.</p>
+</header>
+
+<div class="st-rule"><h2>The stack</h2></div>
+
+<div class="st-diagram" id="st-diagram">
+<svg viewBox="0 0 980 500" role="img" aria-label="An LLM familiar and a human either side of CoPIA, with git-lex beneath it; Ravel, Syrinx and Pan below that; Syrinx driving Horae, then Iris, Arke and the cloud.">
+
+    <g class="st-edges">
+        <path class="st-edge is-loose" data-a="familiar" data-b="copia" d="M280,68 L354,68"></path>
+        <polygon class="st-arrow" data-a="familiar" data-b="copia" points="353,64 353,72 360,68"></polygon>
+
+        <path class="st-edge is-loose" data-a="human" data-b="copia" d="M760,68 L626,68"></path>
+        <polygon class="st-arrow" data-a="human" data-b="copia" points="627,64 627,72 620,68"></polygon>
+
+        <path class="st-edge is-loose" data-a="familiar" data-b="gitlex" d="M205,96 C205,150 290,188 374,188"></path>
+        <polygon class="st-arrow" data-a="familiar" data-b="gitlex" points="373,184 373,192 380,188"></polygon>
+
+        <path class="st-edge is-loose" data-a="human" data-b="gitlex" d="M840,96 C840,150 700,188 606,188"></path>
+        <polygon class="st-arrow" data-a="human" data-b="gitlex" points="607,184 607,192 600,188"></polygon>
+
+        <path class="st-edge is-loose" data-a="familiar" data-b="ravel" d="M175,96 C175,180 188,240 190,284"></path>
+        <polygon class="st-arrow" data-a="familiar" data-b="ravel" points="186,283 194,283 190,290"></polygon>
+
+        <path class="st-edge" data-a="copia" data-b="gitlex" d="M490,96 L490,154"></path>
+        <polygon class="st-arrow" data-a="copia" data-b="gitlex" points="486,153 494,153 490,160"></polygon>
+
+        <path class="st-edge" data-a="copia" data-b="syrinx" d="M362,92 C330,130 330,250 412,284"></path>
+        <polygon class="st-arrow" data-a="copia" data-b="syrinx" points="408,283 416,283 412,290"></polygon>
+
+        <path class="st-edge" data-a="syrinx" data-b="gitlex" d="M490,290 L490,222"></path>
+        <polygon class="st-arrow" data-a="syrinx" data-b="gitlex" points="486,223 494,223 490,216"></polygon>
+
+        <path class="st-edge" data-a="syrinx" data-b="ravel" d="M405,318 L281,318"></path>
+        <polygon class="st-arrow" data-a="syrinx" data-b="ravel" points="282,314 282,322 275,318"></polygon>
+
+        <path class="st-edge" data-a="syrinx" data-b="pan" d="M575,318 L749,318"></path>
+        <polygon class="st-arrow" data-a="syrinx" data-b="pan" points="748,314 748,322 755,318"></polygon>
+
+        <path class="st-edge" data-a="syrinx" data-b="horae" d="M550,346 C620,375 750,388 814,404"></path>
+        <polygon class="st-arrow" data-a="syrinx" data-b="horae" points="816,403 824,403 820,410"></polygon>
+
+        <path class="st-edge" data-a="horae" data-b="pan" d="M840,410 L840,352"></path>
+        <polygon class="st-arrow" data-a="horae" data-b="pan" points="836,353 844,353 840,346"></polygon>
+
+        <path class="st-edge" data-a="horae" data-b="iris" d="M760,438 L706,438"></path>
+        <polygon class="st-arrow" data-a="horae" data-b="iris" points="707,434 707,442 700,438"></polygon>
+
+        <path class="st-edge" data-a="iris" data-b="arke" d="M550,438 L506,438"></path>
+        <polygon class="st-arrow" data-a="iris" data-b="arke" points="507,434 507,442 500,438"></polygon>
+
+        <path class="st-edge is-loose" data-a="arke" data-b="cloud" d="M370,438 L306,438"></path>
+        <polygon class="st-arrow" data-a="arke" data-b="cloud" points="307,434 307,442 300,438"></polygon>
+    </g>
+
+    <g class="st-node is-loose" data-id="familiar">
+        <rect x="100" y="40" width="180" height="56"></rect>
+        <text class="st-node-name" x="190" y="66" text-anchor="middle">LLM Familiar</text>
+        <text class="st-node-role" x="190" y="83" text-anchor="middle">your agent</text>
+    </g>
+
+    <g class="st-node" data-id="copia">
+        <rect x="360" y="40" width="260" height="56"></rect>
+        <text class="st-node-name" x="490" y="66" text-anchor="middle">CoPIA</text>
+        <text class="st-node-role" x="490" y="83" text-anchor="middle">interactive analysis UI</text>
+    </g>
+
+    <g class="st-node is-loose" data-id="human">
+        <rect x="760" y="40" width="160" height="56"></rect>
+        <text class="st-node-name" x="840" y="66" text-anchor="middle">Human</text>
+        <text class="st-node-role" x="840" y="83" text-anchor="middle">you</text>
+    </g>
+
+    <g class="st-node" data-id="gitlex">
+        <rect x="380" y="160" width="220" height="56"></rect>
+        <text class="st-node-name" x="490" y="186" text-anchor="middle">git-lex</text>
+        <text class="st-node-role" x="490" y="203" text-anchor="middle">semantic storage / git repo</text>
+    </g>
+
+    <g class="st-node" data-id="ravel">
+        <rect x="105" y="290" width="170" height="56"></rect>
+        <text class="st-node-name" x="190" y="316" text-anchor="middle">Ravel</text>
+        <text class="st-node-role" x="190" y="333" text-anchor="middle">transcript graph</text>
+    </g>
+
+    <g class="st-node" data-id="syrinx">
+        <rect x="405" y="290" width="170" height="56"></rect>
+        <text class="st-node-name" x="490" y="316" text-anchor="middle">Syrinx</text>
+        <text class="st-node-role" x="490" y="333" text-anchor="middle">distributed query</text>
+    </g>
+
+    <g class="st-node" data-id="pan">
+        <rect x="755" y="290" width="170" height="56"></rect>
+        <text class="st-node-name" x="840" y="316" text-anchor="middle">Pan</text>
+        <text class="st-node-role" x="840" y="333" text-anchor="middle">media store / graph</text>
+    </g>
+
+    <g class="st-node is-loose is-faint" data-id="cloud">
+        <rect x="150" y="410" width="150" height="56"></rect>
+        <text class="st-node-name" x="225" y="436" text-anchor="middle">cloud</text>
+        <text class="st-node-role" x="225" y="453" text-anchor="middle">rented machines</text>
+    </g>
+
+    <g class="st-node" data-id="arke">
+        <rect x="370" y="410" width="130" height="56"></rect>
+        <text class="st-node-name" x="435" y="436" text-anchor="middle">Arke</text>
+        <text class="st-node-role" x="435" y="453" text-anchor="middle">render perimeter</text>
+    </g>
+
+    <g class="st-node" data-id="iris">
+        <rect x="550" y="410" width="150" height="56"></rect>
+        <text class="st-node-name" x="625" y="436" text-anchor="middle">Iris</text>
+        <text class="st-node-role" x="625" y="453" text-anchor="middle">render + perception</text>
+    </g>
+
+    <g class="st-node" data-id="horae">
+        <rect x="760" y="410" width="160" height="56"></rect>
+        <text class="st-node-name" x="840" y="436" text-anchor="middle">Horae</text>
+        <text class="st-node-role" x="840" y="453" text-anchor="middle">processing queue</text>
+    </g>
+</svg>
+<p class="st-diagram-note">Point at anything to see only what it touches.
+<span class="st-diagram-key">Dashed = not something you install; solid = the software.</span></p>
+</div>
+
+<div class="st-rule"><h2>Interface</h2></div>
+
+<div class="st-layer">
+    <p class="st-layer-lead">What the rest of the stack exists to serve.</p>
+    <div class="st-cards">
+        <div class="st-card st-card-wide" data-node="copia">
+            <div class="st-card-head">
+                <h4>CoPIA</h4>
+                <span class="st-status" data-state="running">running</span>
+            </div>
+            <p class="st-role">interactive analysis UI</p>
+            <p>CoPIA — Conversation Pair Interactive Analysis — is the application on top: where the stored identity, media and
+            transcripts are actually worked with rather than merely kept.</p>
+            <p>Its one structural idea: the unit of a conversation is the <strong>pair</strong>
+            — what was said and what came back — because the relationship lives in the space
+            between them, not in either half. From that it builds the arc of a long
+            collaboration: where it held, where it diverged, and how it changed.</p>
+        </div>
+    </div>
+</div>
+
+<div class="st-rule"><h2>Base</h2></div>
+
+<div class="st-layer">
+    <p class="st-layer-lead">One component. Everything else is optional; this is the floor.</p>
+    <div class="st-cards">
+        <div class="st-card st-card-wide" data-node="gitlex">
+            <div class="st-card-head">
+                <h4>git-lex</h4>
+                <span class="st-status" data-state="running">running</span>
+            </div>
+            <p class="st-role">semantic storage</p>
+            <p>Write markdown. Commit normally. git-lex reads the structured header on each
+            document, and the links between documents, and turns them into a knowledge graph
+            you can query.</p>
+            <p>The graph is kept <strong>in git itself</strong>, not in a database sitting
+            beside it. Delete the working index and it rebuilds from the commit history alone.
+            That means every change to every document keeps its provenance, permanently, with
+            no separate thing to back up.</p>
+            <div class="st-aside">
+                <b>Kits</b>
+                A kit gives a repository typed documents: the folder is the type, the type
+                carries a schema, and a file that does not match is refused when you save it
+                rather than discovered as garbage a month later. The soul kit is the one that
+                turns a repository into an agent.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="st-rule"><h2>Infrastructure</h2></div>
+
+<div class="st-layer">
+    <p class="st-layer-lead">Six services. Each does one job, and each is designed to stand
+    alone.</p>
+    <div class="st-cards">
+
+        <div class="st-card" data-node="horae">
+            <div class="st-card-head">
+                <h4>Horae</h4>
+                <span class="st-status" data-state="running">running</span>
+            </div>
+            <p class="st-role">processing queue</p>
+            <p>The always-on engine. Work is handed to Horae, written down durably, and picked
+            up by workers that carry it through however many stages it takes.</p>
+            <p>Because the queue survives a crash, a long job — compose, render, describe,
+            store — can run for hours without losing a step in the middle.</p>
+        </div>
+
+        <div class="st-card" data-node="iris">
+            <div class="st-card-head">
+                <h4>Iris</h4>
+                <span class="st-status" data-state="running">running</span>
+            </div>
+            <p class="st-role">render + perception</p>
+            <p>Where a model actually runs. Iris renders images and reads them back —
+            captions, regions, poses — behind one address, so nothing upstream has to know
+            what a model is.</p>
+        </div>
+
+        <div class="st-card" data-node="arke">
+            <div class="st-card-head">
+                <h4>Arke</h4>
+                <span class="st-status" data-state="running">running</span>
+            </div>
+            <p class="st-role">render perimeter</p>
+            <p>The switch in front of the render machines. Arke picks which one is doing the
+            work and passes the request through unchanged, so a job does not care whether it
+            landed on the box under your desk or a machine you rented an hour ago.</p>
+        </div>
+
+        <div class="st-card" data-node="pan">
+            <div class="st-card-head">
+                <h4>Pan</h4>
+                <span class="st-status" data-state="specified">specified</span>
+            </div>
+            <p class="st-role">media store / graph</p>
+            <p>A standalone media store that speaks git-lex. It keeps the file, describes it
+            with a graph, and searches it two ways: by asking a precise question of the graph,
+            or by asking for things that look like this one.</p>
+            <div class="st-aside">
+                <b>Defined by what it refuses</b>
+                No queue, no router, no permission model. Each of those is a different
+                component's job. Pan is one job, done once.
+            </div>
+        </div>
+
+        <div class="st-card" data-node="ravel">
+            <div class="st-card-head">
+                <h4>Ravel</h4>
+                <span class="st-status" data-state="running">running</span>
+            </div>
+            <p class="st-role">transcript graph</p>
+            <p>Conversations, kept. Ravel stores transcripts and builds a detailed graph over
+            them — every turn, who said it, when, and what it was answering.</p>
+            <p>There is one adapter per source, so a coding session, a desktop export and
+            another vendor's logs all arrive in the same shape and can be asked the same
+            questions.</p>
+        </div>
+
+        <div class="st-card" data-node="syrinx">
+            <div class="st-card-head">
+                <h4>Syrinx</h4>
+                <span class="st-status" data-state="specified">specified</span>
+            </div>
+            <p class="st-role">distributed query</p>
+            <p>One endpoint in front of many souls. A request names the agent it wants; Syrinx
+            routes it there, runs it there, and relays the answer back — so a caller needs one
+            address instead of a server per agent.</p>
+            <div class="st-aside">
+                <b>A router, not a federator</b>
+                It never merges one agent's data into another's. A request for one soul can
+                only ever reach that soul. The isolation is the feature.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="st-rule"><h2>How it fits together</h2></div>
+
+<div class="st-panels">
+    <div class="st-panel">
+        <h3>Nothing is mandatory</h3>
+        <p>git-lex and Ravel are each complete on their own. Run Ravel as just a transcript
+        store. Run git-lex over a folder of notes and never install anything else.</p>
+        <p>The rest builds on them when it is there and stays out of the way when it is not.
+        There is no central daemon everybody has to run.</p>
+    </div>
+    <div class="st-panel">
+        <h3>One folder per agent</h3>
+        <p>An agent's documents, media and transcripts live in the same folder, under an
+        identity derived from the repository itself.</p>
+        <p>It sits on your machine. It is a directory you can open, read, copy and back up
+        with the tools you already have.</p>
+    </div>
+    <div class="st-panel">
+        <h3>Open standards, no lock-in</h3>
+        <p>RDF, OWL, SPARQL and SHACL over plain markdown in plain git. The storage format is
+        readable without any of our software, and the graph is interoperable with the whole
+        semantic web stack.</p>
+    </div>
+</div>
+
+<div class="st-footer">
+    <p>Part of the <a href="https://repolex.ai">repolex</a> ecosystem &middot;
+    <a href="{{ '/' | relative_url }}">git-lex</a> &middot;
+    <a href="https://github.com/repolex-ai">Source on GitHub</a></p>
+</div>
+
+<script>
+(function () {
+    var diagram = document.getElementById('st-diagram');
+    if (!diagram) return;
+
+    var nodes = Array.prototype.slice.call(diagram.querySelectorAll('.st-node'));
+    var links = Array.prototype.slice.call(diagram.querySelectorAll('.st-edge, .st-arrow'));
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.st-card[data-node]'));
+
+    function clear() {
+        diagram.removeAttribute('data-focus');
+        nodes.forEach(function (n) { n.classList.remove('is-lit'); });
+        links.forEach(function (l) { l.classList.remove('is-lit'); });
+        cards.forEach(function (c) { c.classList.remove('is-lit'); });
+    }
+
+    function focus(id) {
+        clear();
+        diagram.setAttribute('data-focus', id);
+
+        var neighbours = {};
+        neighbours[id] = true;
+
+        links.forEach(function (l) {
+            var a = l.getAttribute('data-a');
+            var b = l.getAttribute('data-b');
+            if (a === id || b === id) {
+                l.classList.add('is-lit');
+                neighbours[a] = true;
+                neighbours[b] = true;
+            }
+        });
+
+        nodes.forEach(function (n) {
+            if (neighbours[n.getAttribute('data-id')]) n.classList.add('is-lit');
+        });
+        cards.forEach(function (c) {
+            if (c.getAttribute('data-node') === id) c.classList.add('is-lit');
+        });
+    }
+
+    function bind(el, id) {
+        el.addEventListener('mouseenter', function () { focus(id); });
+        el.addEventListener('mouseleave', clear);
+        el.addEventListener('focus', function () { focus(id); });
+        el.addEventListener('blur', clear);
+    }
+
+    nodes.forEach(function (n) { bind(n, n.getAttribute('data-id')); });
+    cards.forEach(function (c) { bind(c, c.getAttribute('data-node')); });
+})();
+</script>
